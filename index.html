@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loredawn</title>
+  <title>Loredawn - WoW RP Archive</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
-  <!-- Header Section -->
+  <!-- Header & Navigation -->
   <header>
     <div class="header-container">
       <a href="#" class="brand-logo">Loredawn</a>
@@ -25,54 +25,139 @@
           <li><a href="#characters">Characters</a></li>
           <li><a href="#events">Events</a></li>
           <li><a href="#guilds">Guilds</a></li>
-          <li><a href="#account">Account</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#account" class="nav-cta">Account</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Main Container -->
+  <!-- Main Content -->
   <main>
-    <!-- Welcome / Hero -->
+    <!-- Hero Section -->
     <section class="hero">
-      <h1>WoW RP Archive</h1>
-      <p>Explore canonical storylines, realm timelines, character profiles, and community events across World of Warcraft roleplay.</p>
+      <div class="hero-content">
+        <h1>World of Warcraft Roleplay Archive</h1>
+        <p>Preserving canonical character histories, guild chronicles, and community-driven event timelines across realms and expansions.</p>
+        <div class="hero-actions">
+          <a href="#characters" class="btn btn-primary">Browse Characters</a>
+          <a href="#account" class="btn btn-secondary">Create Profile</a>
+        </div>
+      </div>
     </section>
 
-    <!-- Recent Characters Showcase -->
-    <section>
+    <!-- Timelines Quick Selection -->
+    <section class="timelines-preview">
       <div class="section-title">
-        <h2>Featured Characters</h2>
-        <a href="#characters" style="font-size: 0.9rem;">View All &rarr;</a>
+        <h2>Active Timelines</h2>
+        <a href="#timelines" class="view-all-link">View All Timelines &rarr;</a>
+      </div>
+      <div class="timeline-tags">
+        <a href="#timeline-ad-eu" class="timeline-chip">Argent Dawn EU &bull; Retail</a>
+        <a href="#timeline-ad-classic" class="timeline-chip">Argent Dawn EU &bull; Classic</a>
+        <a href="#timeline-wra-na" class="timeline-chip">Wyrmrest Accord NA &bull; Retail</a>
+        <a href="#timeline-mg-na" class="timeline-chip">Moon Guard NA &bull; Retail</a>
+      </div>
+    </section>
+
+    <!-- Latest Updates Section with Tabs -->
+    <section class="recent-updates">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Recent Activity</h2>
+        </div>
+        <div class="tab-list" role="tablist">
+          <button class="tab-btn active" data-tab="characters-tab">Characters</button>
+          <button class="tab-btn" data-tab="events-tab">Events</button>
+          <button class="tab-btn" data-tab="guilds-tab">Guilds</button>
+        </div>
       </div>
 
-      <div class="card-grid" id="character-list">
-        <!-- Sample Static Card -->
-        <article class="card">
-          <span class="card-badge">Argent Dawn • Classic • Europe</span>
-          <h3 class="card-title">Captain Vane</h3>
-          <p class="card-meta">Human Paladin • Alliance</p>
-          <p style="font-size: 0.9rem; color: var(--text-muted);">A veteran knight seeking redemption along the Eastern Kingdoms border.</p>
-        </article>
+      <!-- Characters Tab Panel -->
+      <div id="characters-tab" class="tab-panel active">
+        <div class="card-grid" id="character-list">
+          <article class="card">
+            <span class="card-badge">Argent Dawn &bull; Classic</span>
+            <h3 class="card-title">Captain Vane</h3>
+            <p class="card-meta">Human Paladin &bull; Alliance</p>
+            <p class="card-summary">A veteran knight seeking redemption along the Eastern Kingdoms border.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Events Tab Panel -->
+      <div id="events-tab" class="tab-panel">
+        <div class="card-grid" id="event-list">
+          <article class="card">
+            <span class="card-badge">Wyrmrest Accord &bull; Retail</span>
+            <h3 class="card-title">The Summit at Hearthglen</h3>
+            <p class="card-meta">Canonical Event &bull; 14 Participants</p>
+            <p class="card-summary">Representatives of the Argent Crusade gather to discuss northern border patrol logistics.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Guilds Tab Panel -->
+      <div id="guilds-tab" class="tab-panel">
+        <div class="card-grid" id="guild-list">
+          <article class="card">
+            <span class="card-badge">Moon Guard &bull; Retail</span>
+            <h3 class="card-title">The Sunstrider Vanguard</h3>
+            <p class="card-meta">Blood Elf Military Guild &bull; Horde</p>
+            <p class="card-summary">Defending Quel'Thalas against void threats and external incursions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="cta-banner">
+      <div class="cta-content">
+        <h2>Chronicle Your Story</h2>
+        <p>Join the archive to document your characters, publish event logs, and contribute to your realm's canonical timeline.</p>
+        <a href="#account" class="btn btn-primary">Create Account</a>
       </div>
     </section>
   </main>
 
-  <!-- Reusable Template for Dynamic JavaScript Population -->
+  <!-- Reusable Dynamic Templates -->
   <template id="character-card-template">
     <article class="card">
       <span class="card-badge"></span>
       <h3 class="card-title"></h3>
       <p class="card-meta"></p>
-      <p class="card-summary" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+      <p class="card-summary"></p>
+    </article>
+  </template>
+
+  <template id="event-card-template">
+    <article class="card">
+      <span class="card-badge"></span>
+      <h3 class="card-title"></h3>
+      <p class="card-meta"></p>
+      <p class="card-summary"></p>
+    </article>
+  </template>
+
+  <template id="guild-card-template">
+    <article class="card">
+      <span class="card-badge"></span>
+      <h3 class="card-title"></h3>
+      <p class="card-meta"></p>
+      <p class="card-summary"></p>
     </article>
   </template>
 
   <!-- Footer Section -->
   <footer>
-    <p>&copy; Loredawn</p>
+    <div class="footer-container">
+      <p>&copy; Loredawn &bull; World of Warcraft RP Archive</p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#legal">Legal / Terms</a>
+      </div>
+    </div>
   </footer>
 
 </body>
 </html>
-
